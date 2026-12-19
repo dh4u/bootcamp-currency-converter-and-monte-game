@@ -14,9 +14,12 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^5.2.0",
     "jsdom": "^27.4.0",
     "vite": "^7.3.8",
