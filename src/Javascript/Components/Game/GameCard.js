@@ -1,3 +1,5 @@
+import backOfCardImage from '../../../Images/back.of.card.jpg'
+const cardImages = import.meta.glob('../../../Images/*', { eager: true, query: '?url', import: 'default' })
 import React from 'react';
 import Card from 'react-bootstrap/Card';
 import Image from 'react-bootstrap/Image';
@@ -11,7 +13,7 @@ class GameCard extends React.Component{
         };
         this.handleCardClick = this.props.handleCardClick.bind(this);
         this.flipCard = this.flipCard.bind(this);
-        this.backOfCardImage = require( "../../../Images/back.of.card.jpg" );
+        this.backOfCardImage = backOfCardImage;
     }
 
     flipCard(e){
@@ -27,7 +29,7 @@ class GameCard extends React.Component{
             onClick = () => {this.handleCardClick(Number(this.props.number)); this.flipCard(window.event);};
         }
         
-        const cardEmoji = require( "../../../Images/" + this.props.cardEmoji );
+        const cardEmoji = cardImages['../../../Images/' + this.props.cardEmoji];
         
         /*
         if the game is over all of them should be showing winner / loser

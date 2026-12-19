@@ -125,7 +125,8 @@ class Game extends React.Component{
         });
 
         // delay two seconds and flip the other two cards by changing isGameOver
-        setTimeout(()=> 
+        clearTimeout(this.gameOverTimer);
+        this.gameOverTimer = setTimeout(()=> 
             {
                 this.setState({
                     isGameOver: true
@@ -136,7 +137,12 @@ class Game extends React.Component{
         
     }
     
+    componentWillUnmount(){
+        clearTimeout(this.gameOverTimer)
+    }
+    
     resetGame(){
+        clearTimeout(this.gameOverTimer)
         this.setState({
             winningCard: this.getWinningCard()
             ,cardClicked: 0
