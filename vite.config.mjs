@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
       },
       react({ jsxRuntime: 'classic' })
     ],
+    optimizeDeps: { esbuildOptions: { loader: { '.js': 'jsx' } } },
     server: { port: 3000 },
     define: { 'process.env.REACT_APP_API_LAYER_API_KEY': JSON.stringify(env.REACT_APP_API_LAYER_API_KEY || ''), ...definitions, 'process.env.PUBLIC_URL': '""' },
     test: { environment: 'jsdom', globals: true, include: ['src/**/*.{test,spec}.{js,jsx}'] }

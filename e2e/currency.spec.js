@@ -26,5 +26,5 @@ test('plays and resets the Monte game', async ({ page }) => {
   await page.getByRole('button', { name: 'Play Again?' }).click()
   await expect(page.getByRole('button', { name: 'Play Again?' })).toHaveCount(0)
   await page.clock.fastForward(2100)
-  await expect(page.locator('.react-card-front img')).toHaveCount(3)
+  await expect(page.locator('.react-card-front[style*="rotateY(0deg)"]')).toHaveCount(3)
 })
